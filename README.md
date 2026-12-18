@@ -3,9 +3,28 @@
 Static landing page for https://westerdijkinstitute.github.io/ listing the institute's open-source projects. Plain HTML and CSS, no build step, no JavaScript, no external requests.
 
 ## Edit
-- Content and project cards: `index.html`
+- Page copy and header/hero: `index.html`. The project cards between `<!-- repos:start -->` and `<!-- repos:end -->` are generated, do not edit by hand (see Update repository cards).
 - Colours and fonts: the `:root` block at the top of `assets/style.css`
-- Logo: replace `assets/logo-placeholder.svg` (see the comment in `index.html`)
+- Section titles, intros, banner images and which repo goes in which group: `GROUPS` in `tools/update-repos.py`
+
+## Update repository cards
+`python3 tools/update-repos.py` (standard library only) reads the organisation's public repositories from the GitHub API, skips the `*.github.io` repo, and rewrites the cards in `index.html`: contributors (top 5, bots skipped), stars, forks, language, licence, topics, last push. Avatars are saved to `assets/avatars/` so the page makes no external requests. Missing fields are left out.
+- Unauthenticated limit is 60 requests/hour (one run needs about 15); set `GITHUB_TOKEN` to raise it.
+- On any error `index.html` is left unchanged. Review the diff, then commit the page and `assets/avatars/`.
+- Test: `python3 tools/test_update_repos.py`
 
 ## Deploy
 Push to `main`. GitHub Pages publishes the repository root.
+
+## Logos
+`assets/wi-logo-primary.png` and `assets/knaw-badge-stacked-light.png` (header, light background); `assets/wi-logo-white.png` and `assets/knaw-badge-dark.png` (footer, dark background).
+
+
+
+## Fonts
+Roboto (Apache License 2.0) is self-hosted in `assets/fonts/`; no external requests.
+
+## Images
+`assets/img/`: hero colony and four banner strips, exported from the institute's design file as WebP (under 25 KB each).
+
+The cards are refreshed automatically every day by the GitHub Actions workflow `.github/workflows/update-repos.yml` (it can also be started by hand from the Actions tab).
