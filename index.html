@@ -8,10 +8,11 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#projects">Skip to projects</a>
+  <a class="skip-link" href="#main">Skip to projects</a>
   <header class="site-header">
-    <div class="topbar">
-      <div class="container">
+    <div class="eco">
+      <div class="container eco-inner">
+        <span class="eco-name">Westerdijk Fungal Biodiversity Institute | KNAW</span>
         <ul>
           <li><a href="https://wi.knaw.nl/">Institute website</a></li>
           <li><a href="https://github.com/WesterdijkInstitute">GitHub organisation</a></li>
@@ -19,15 +20,16 @@
       </div>
     </div>
     <div class="container mainbar">
-      <div class="brand">
-        <a href="./"><img class="logo" src="assets/wi-logo-primary.png" width="490" height="221" alt="Westerdijk Fungal Biodiversity Institute"></a>
-        <a class="brand-knaw" href="https://www.knaw.nl/"><img src="assets/knaw-badge-stacked-light.png" width="68" height="88" alt="Royal Netherlands Academy of Arts and Sciences (KNAW)"></a>
-      </div>
+      <a class="brand" href="./">
+        <img class="logo" src="assets/wi-logo-white.png" width="490" height="221" alt="Westerdijk Fungal Biodiversity Institute">
+        <img class="logo-knaw" src="assets/knaw-badge-dark.webp" width="314" height="122" alt="Royal Netherlands Academy of Arts and Sciences (KNAW)">
+        <span class="brand-name">Software and projects<small>github.com/WesterdijkInstitute</small></span>
+      </a>
       <nav class="mainnav" aria-label="Main">
         <ul>
+          <li><a href="#barcoding">DNA barcoding</a></li>
           <li><a href="#genomics">Genomics</a></li>
           <li><a href="#bgc">Gene clusters</a></li>
-          <li><a href="#barcoding">DNA barcoding</a></li>
           <li><a href="#tools">Tools</a></li>
         </ul>
       </nav>
@@ -38,20 +40,40 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Open source</p>
-          <h1 id="hero-title">Open-source software<br><span>for fungal biodiversity</span></h1>
+          <h1 id="hero-title">Open-source software <br>for fungal biodiversity</h1>
           <p class="hero-text">The Westerdijk Fungal Biodiversity Institute (WI) is a research institute of the Royal Netherlands Academy of Arts and Sciences (KNAW) in Utrecht. It holds one of the world's largest collections of living fungi and bacteria. Its researchers study fungal biodiversity and publish the software on this page as open source.</p>
         </div>
         <img class="hero-img" src="assets/img/hero-colony.webp" width="458" height="249" alt="">
       </div>
-      <ul class="container tiles" id="projects">
-        <li><a class="tile tile--genomics" href="#genomics">Genomics <span aria-hidden="true">&rarr;</span></a></li>
-        <li><a class="tile tile--bgc" href="#bgc">Gene clusters <span aria-hidden="true">&rarr;</span></a></li>
-        <li><a class="tile tile--barcoding" href="#barcoding">DNA barcoding <span aria-hidden="true">&rarr;</span></a></li>
-        <li><a class="tile tile--tools" href="#tools">Tools <span aria-hidden="true">&rarr;</span></a></li>
-      </ul>
     </section>
     <!-- repos:start -->
+    <section class="group group--barcoding" id="barcoding" aria-labelledby="barcoding-title">
+      <div class="container">
+      <div class="group-head">
+        <div class="group-text">
+          <h2 id="barcoding-title">DNA barcoding</h2>
+          <p>Identification of fungi and environmental DNA with DNA barcodes.</p>
+        </div>
+        <img class="group-img" src="assets/img/banner-conidia-plum.webp" width="378" height="120" alt="">
+      </div>
+        <ul class="cards">
+          <li class="card">
+            <h3><a href="https://github.com/WesterdijkInstitute/dnabarcoder">dnabarcoder</a></h3>
+            <p>dnabarcoder: a tool for eDNA identification</p>
+            <h4 class="card-label">Contributors</h4>
+            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="333 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
+            <ul class="meta"><li class="commits">333 commits</li><li>1 star</li><li>Apache-2.0</li><li>Updated <time datetime="2024-01-29">29 Jan 2024</time></li></ul>
+          </li>
+          <li class="card">
+            <h3><a href="https://github.com/WesterdijkInstitute/fungiclassifiers">fungiclassifiers</a></h3>
+            <p>fungiclassifiers: a collection of fungal classifiers using DNA barcodes</p>
+            <h4 class="card-label">Contributors</h4>
+            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="97 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
+            <ul class="meta"><li class="commits">97 commits</li><li>Apache-2.0</li><li>Updated <time datetime="2021-12-03">3 Dec 2021</time></li></ul>
+          </li>
+        </ul>
+      </div>
+    </section>
     <section class="group group--genomics" id="genomics" aria-labelledby="genomics-title">
       <div class="container">
       <div class="group-head">
@@ -63,60 +85,60 @@
       </div>
         <ul class="cards">
           <li class="card">
+            <h3><a href="https://github.com/WesterdijkInstitute/SNPanalysis">SNPanalysis</a></h3>
+            <p>This pipeline is to generate a VCF file for a set of genomes, compared with a reference genome, developed by Duong Vu.</p>
+            <h4 class="card-label">Contributors</h4>
+            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="20 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
+            <ul class="meta"><li class="commits">20 commits</li><li>1 star</li><li>Apache-2.0</li><li>Updated <time datetime="2023-08-15">15 Aug 2023</time></li></ul>
+          </li>
+          <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/BUSCO-fungal-phylogenomics">BUSCO-fungal-phylogenomics</a></h3>
             <p>Scripts to make a phylogenomic analysis using BUSCO</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="37 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>2 stars</li><li>0 forks</li><li>Updated <time datetime="2024-10-06">6 Oct 2024</time></li></ul>
+            <ul class="meta"><li class="commits">37 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>2 stars</li><li>Updated <time datetime="2024-10-06">6 Oct 2024</time></li></ul>
           </li>
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/ArboPhyl">ArboPhyl</a></h3>
             <p>BUSCO based phylogenetics pipeline</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/TimVerschuren" title="21 commits"><img src="assets/avatars/TimVerschuren.png" width="24" height="24" alt=""><span>TimVerschuren</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>6 stars</li><li>0 forks</li><li>MIT</li><li>Updated <time datetime="2024-03-22">22 Mar 2024</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/SNPanalysis">SNPanalysis</a></h3>
-            <p>This pipeline is to generate a VCF file for a set of genomes, compared with a reference genome, developed by Duong Vu.</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="20 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
-            <ul class="meta"><li>1 stars</li><li>0 forks</li><li>Apache-2.0</li><li>Updated <time datetime="2023-08-15">15 Aug 2023</time></li></ul>
+            <ul class="meta"><li class="commits">21 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>6 stars</li><li>MIT</li><li>Updated <time datetime="2024-03-22">22 Mar 2024</time></li></ul>
           </li>
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/HighGene">HighGene</a></h3>
             <p>Highlight gene content variations</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/TimVerschuren" title="10 commits"><img src="assets/avatars/TimVerschuren.png" width="24" height="24" alt=""><span>TimVerschuren</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>0 stars</li><li>0 forks</li><li>GPL-3.0</li><li>Updated <time datetime="2024-09-19">19 Sep 2024</time></li></ul>
+            <ul class="meta"><li class="commits">10 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>GPL-3.0</li><li>Updated <time datetime="2024-09-19">19 Sep 2024</time></li></ul>
           </li>
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/TeloVision">TeloVision</a></h3>
             <p>Determine presence of telomeres and visualise genome assembly scaffolds.</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/TimVerschuren" title="22 commits"><img src="assets/avatars/TimVerschuren.png" width="24" height="24" alt=""><span>TimVerschuren</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>2 stars</li><li>0 forks</li><li>GPL-3.0</li><li>Updated <time datetime="2024-04-19">19 Apr 2024</time></li></ul>
+            <ul class="meta"><li class="commits">22 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>2 stars</li><li>GPL-3.0</li><li>Updated <time datetime="2024-04-19">19 Apr 2024</time></li></ul>
           </li>
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/dAImos">dAImos</a></h3>
             <p>A deep learning approach for the identification of microsatellites in genome assemblies</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/TimVerschuren" title="3 commits"><img src="assets/avatars/TimVerschuren.png" width="24" height="24" alt=""><span>TimVerschuren</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>0 stars</li><li>0 forks</li><li>GPL-3.0</li><li>Updated <time datetime="2024-07-10">10 Jul 2024</time></li></ul>
+            <ul class="meta"><li class="commits">3 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>GPL-3.0</li><li>Updated <time datetime="2024-07-10">10 Jul 2024</time></li></ul>
           </li>
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/MycoCosm_genome_downloader">MycoCosm_genome_downloader</a></h3>
             <p>Tool to download fungal genomes (fasta + gff) files from JGI&#x27;s MycoCosm</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="16 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>7 stars</li><li>2 forks</li><li>AGPL-3.0</li><li>Updated <time datetime="2025-08-21">21 Aug 2025</time></li></ul>
+            <ul class="meta"><li class="commits">16 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>7 stars</li><li>2 forks</li><li>AGPL-3.0</li><li>Updated <time datetime="2025-08-21">21 Aug 2025</time></li></ul>
           </li>
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/MycoCosm-Loci-Extractor">MycoCosm-Loci-Extractor</a></h3>
             <p>Uses protein labels to extract a loci from MycoCosm genome projects</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="3 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>0 stars</li><li>0 forks</li><li>MIT</li><li>Updated <time datetime="2026-03-19">19 Mar 2026</time></li></ul>
+            <ul class="meta"><li class="commits">3 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>MIT</li><li>Updated <time datetime="2026-03-19">19 Mar 2026</time></li></ul>
           </li>
         </ul>
       </div>
@@ -136,41 +158,14 @@
             <p>Small scripts to help with fungal biosynthetic gene cluster mining</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="11 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>6 stars</li><li>3 forks</li><li>MIT</li><li>Updated <time datetime="2022-11-30">30 Nov 2022</time></li></ul>
+            <ul class="meta"><li class="commits">11 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>6 stars</li><li>3 forks</li><li>MIT</li><li>Updated <time datetime="2022-11-30">30 Nov 2022</time></li></ul>
           </li>
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/BGClib">BGClib</a></h3>
             <p>BGC Toolkit and BGClib: tools for handling protein domains from GenBank files, mainly for biosynthetic gene cluster analysis</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="65 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#3572a5"></span>Python</li><li>0 stars</li><li>0 forks</li><li>AGPL-3.0</li><li>Updated <time datetime="2022-05-30">30 May 2022</time></li></ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <section class="group group--barcoding" id="barcoding" aria-labelledby="barcoding-title">
-      <div class="container">
-      <div class="group-head">
-        <div class="group-text">
-          <h2 id="barcoding-title">DNA barcoding</h2>
-          <p>Identification of fungi and environmental DNA with DNA barcodes.</p>
-        </div>
-        <img class="group-img" src="assets/img/banner-conidia-plum.webp" width="378" height="120" alt="">
-      </div>
-        <ul class="cards">
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/dnabarcoder">dnabarcoder</a></h3>
-            <p>dnabarcoder: a tool for eDNA identification</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="333 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
-            <ul class="meta"><li>1 stars</li><li>0 forks</li><li>Apache-2.0</li><li>Updated <time datetime="2024-01-29">29 Jan 2024</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/fungiclassifiers">fungiclassifiers</a></h3>
-            <p>fungiclassifiers: a collection of fungal classifiers using DNA barcodes</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="97 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
-            <ul class="meta"><li>0 stars</li><li>0 forks</li><li>Apache-2.0</li><li>Updated <time datetime="2021-12-03">3 Dec 2021</time></li></ul>
+            <ul class="meta"><li class="commits">65 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>AGPL-3.0</li><li>Updated <time datetime="2022-05-30">30 May 2022</time></li></ul>
           </li>
         </ul>
       </div>
@@ -188,15 +183,15 @@
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/iTOL_Label_Generator">iTOL_Label_Generator</a></h3>
             <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/ManuelLeeuwerik" title="1 commits"><img src="assets/avatars/ManuelLeeuwerik.png" width="24" height="24" alt=""><span>ManuelLeeuwerik</span></a></li></ul>
-            <ul class="meta"><li><span class="dot" style="background:#198ce7"></span>R</li><li>2 stars</li><li>0 forks</li><li>Updated <time datetime="2026-06-08">8 Jun 2026</time></li></ul>
+            <ul class="people"><li><a href="https://github.com/ManuelLeeuwerik" title="1 commit"><img src="assets/avatars/ManuelLeeuwerik.png" width="24" height="24" alt=""><span>ManuelLeeuwerik</span></a></li></ul>
+            <ul class="meta"><li class="commits">1 commit</li><li><span class="dot" style="background:#198ce7"></span>R</li><li>2 stars</li><li>Updated <time datetime="2026-06-08">8 Jun 2026</time></li></ul>
           </li>
           <li class="card">
             <h3><a href="https://github.com/WesterdijkInstitute/wi-knaw-docs">wi-knaw-docs</a></h3>
             <p>Internal documentation for bioinformatics at the Westerdijk Institute</p>
             <h4 class="card-label">Contributors</h4>
             <ul class="people"><li><a href="https://github.com/b-brankovics" title="14 commits"><img src="assets/avatars/b-brankovics.jpg" width="24" height="24" alt=""><span>b-brankovics</span></a></li></ul>
-            <ul class="meta"><li>1 stars</li><li>0 forks</li><li>Updated <time datetime="2026-12-08">8 Dec 2026</time></li></ul>
+            <ul class="meta"><li class="commits">14 commits</li><li>1 star</li><li>Updated <time datetime="2026-12-08">8 Dec 2026</time></li></ul>
           </li>
         </ul>
       </div>
@@ -209,9 +204,10 @@
         <div class="footer-col footer-col--id">
           <div class="footer-logos">
             <img class="footer-logo" src="assets/wi-logo-white.png" width="490" height="221" alt="Westerdijk Fungal Biodiversity Institute">
-            <a href="https://www.knaw.nl/"><img class="footer-knaw" src="assets/knaw-badge-dark.png" width="314" height="122" alt="Royal Netherlands Academy of Arts and Sciences (KNAW)"></a>
+            <a href="https://www.knaw.nl/"><img class="footer-knaw" src="assets/knaw-badge-dark.webp" width="314" height="122" alt="Royal Netherlands Academy of Arts and Sciences (KNAW)"></a>
           </div>
-          <p>Visiting address<br>Uppsalalaan 8<br>3584 CT, Utrecht<br>The Netherlands</p>
+          <p class="footer-inst">Westerdijk Fungal Biodiversity Institute (KNAW)</p>
+          <p>Uppsalalaan 8<br>3584 CT Utrecht<br>The Netherlands</p>
         </div>
         <div class="footer-col">
           <h2>About</h2>

@@ -34,6 +34,9 @@ IMG_SIZE = {"hyphae-blue": (378, 120), "yeast-sage": (378, 120), "conidia-plum":
 LANG_COLORS = {"Python": "#3572a5", "R": "#198ce7", "Shell": "#89e051", "Jupyter Notebook": "#da5b0b", "Perl": "#0298c3",
                "JavaScript": "#f1e05a", "Java": "#b07219", "C": "#555555", "C++": "#f34b7d", "HTML": "#e34c26", "Rust": "#dea584"}
 DEFAULT_LANG_COLOR = "#738395"
+# Work of these GitHub logins goes first: groups with their repos first (most commits), and their repos first inside a group.
+FEATURED_CONTRIBUTORS = ["vuthuyduong"]
+NAV_LABELS = {"genomics": "Genomics", "bgc": "Gene clusters", "barcoding": "DNA barcoding", "tools": "Tools", "other": "Other projects"}
 
 
 def esc(s):
@@ -55,16 +58,20 @@ def render_card(r, group_id):
     if r.get("contributors"):
         chips = "".join(
             '<li><a href="%s" title="%s"><img src="%s" width="24" height="24" alt=""><span>%s</span></a></li>' %
-            (esc(c["html_url"]), esc("%s commits" % c["contributions"]), esc(c["avatar"]), esc(c["login"]))
+            (esc(c["html_url"]), esc("%s commit%s" % (c["contributions"], "" if c["contributions"] == 1 else "s")), esc(c["avatar"]), esc(c["login"]))
             for c in r["contributors"])
         out.append('            <h4 class="card-label">Contributors</h4>')
         out.append('            <ul class="people">%s</ul>' % chips)
     meta = []
+    total = r.get("commits", 0)  # all human contributors, not only the avatars shown
+    if total:
+        meta.append('<li class="commits">%d commit%s</li>' % (total, "" if total == 1 else "s"))
     if r.get("language"):
         meta.append('<li><span class="dot" style="background:%s"></span>%s</li>' %
                     (esc(LANG_COLORS.get(r["language"], DEFAULT_LANG_COLOR)), esc(r["language"])))
-    meta.append("<li>%d stars</li>" % r.get("stars", 0))
-    meta.append("<li>%d forks</li>" % r.get("forks", 0))
+    for key, word in (("stars", "star"), ("forks", "fork")):
+        if r.get(key, 0) > 0:  # zero counts read as failure, so they are left out
+            meta.append("<li>%d %s%s</li>" % (r[key], word, "" if r[key] == 1 else "s"))
     if r.get("license"):
         meta.append("<li>%s</li>" % esc(r["license"]))
     if r.get("pushed_at"):
@@ -74,17 +81,39 @@ def render_card(r, group_id):
     return "\n".join(out)
 
 
-def render_cards(repos, groups=GROUPS):
-    """HTML for all group sections. repos: normalised dicts (see normalise)."""
+def featured_commits(repo):
+    return sum(c["contributions"] for c in repo.get("contributors", []) if c["login"] in FEATURED_CONTRIBUTORS)
+
+
+def build_sections(repos, groups=GROUPS):
+    """[(gid, title, intro, img, members)] in display order, featured contributors first (stable sort, others keep order)."""
     by_name = {r["name"]: r for r in repos}
     listed = {n for g in groups for n in g[4]}
     rest = sorted((n for n in by_name if n not in listed), key=str.lower)
-    sections = list(groups) + ([OTHER[:4] + (rest,)] if rest else [])
+    sections = []
+    for gid, title, intro, img, names in list(groups) + ([OTHER[:4] + (rest,)] if rest else []):
+        members = sorted((by_name[n] for n in names if n in by_name), key=lambda m: -featured_commits(m))
+        if members:
+            sections.append((gid, title, intro, img, members))
+    return sorted(sections, key=lambda s: -sum(featured_commits(m) for m in s[4]))
+
+
+def render_nav(sections):
+    items = "\n".join('          <li><a href="#%s">%s</a></li>' % (s[0], NAV_LABELS.get(s[0], esc(s[1]))) for s in sections)
+    return '<nav class="mainnav" aria-label="Main">\n        <ul>\n%s\n        </ul>\n      </nav>' % items
+
+
+def splice_nav(page, sections):
+    pat = re.compile(r'<nav class="mainnav".*?</nav>', re.S)
+    if not pat.search(page):
+        raise ValueError("main nav not found")
+    return pat.sub(lambda m: render_nav(sections), page, count=1)
+
+
+def render_cards(repos, groups=GROUPS):
+    """HTML for all group sections. repos: normalised dicts (see normalise)."""
     out = []
-    for gid, title, intro, img, names in sections:
-        members = [by_name[n] for n in names if n in by_name]
-        if not members:
-            continue
+    for gid, title, intro, img, members in build_sections(repos, groups):
         head = ['        <div class="group-text">',
                 '          <h2 id="%s-title">%s</h2>' % (gid, esc(title)),
                 "          <p>%s</p>" % esc(intro), "        </div>"]
@@ -124,13 +153,16 @@ def fetch_avatar(login, url):
 
 def normalise(api_repo, contributors, avatar):
     """API repo + contributor list -> dict used by render_cards. Missing fields are omitted."""
+    humans = [c for c in contributors if c.get("type") == "User" and not c["login"].endswith("[bot]")]
     people = [{"login": c["login"], "html_url": c["html_url"], "contributions": c["contributions"], "avatar": avatar(c)}
-              for c in contributors if c.get("type") == "User" and not c["login"].endswith("[bot]")][:MAX_CONTRIBUTORS]
+              for c in humans[:MAX_CONTRIBUTORS]]
     lic = api_repo.get("license") or {}
     return {"name": api_repo["name"], "html_url": api_repo["html_url"], "description": api_repo.get("description"),
             "language": api_repo.get("language"), "stars": api_repo["stargazers_count"], "forks": api_repo["forks_count"],
             "pushed_at": api_repo.get("pushed_at"), "license": lic.get("spdx_id") if lic.get("spdx_id") not in (None, "NOASSERTION") else lic.get("name"),
-            "topics": api_repo.get("topics") or [], "contributors": people}
+            "topics": api_repo.get("topics") or [], "contributors": people,
+            # shortcut: totals cover the first 100 contributors (one API page); add paging if a repo ever has more
+            "commits": sum(c["contributions"] for c in humans)}
 
 
 def main():
@@ -147,12 +179,12 @@ def main():
 
     cards = []
     for r in repos:
-        contrib = get("%s/repos/%s/%s/contributors?per_page=%d" % (API, org, r["name"], MAX_CONTRIBUTORS + 5))
+        contrib = get("%s/repos/%s/%s/contributors?per_page=100" % (API, org, r["name"]))
         cards.append(normalise(r, contrib if isinstance(contrib, list) else [], avatar))
     path = os.path.join(ROOT, "index.html")
     with open(path, encoding="utf-8") as f:
         page = f.read()
-    page = splice(page, render_cards(cards))  # build first: a failure must not truncate index.html
+    page = splice_nav(splice(page, render_cards(cards)), build_sections(cards))  # build first: a failure must not truncate index.html
     with open(path, "w", encoding="utf-8") as f:
         f.write(page)
     print("%d repos, %d avatars written" % (len(cards), len(seen)))

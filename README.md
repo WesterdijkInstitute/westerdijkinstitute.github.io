@@ -12,19 +12,17 @@ Static landing page for https://westerdijkinstitute.github.io/ listing the insti
 - Unauthenticated limit is 60 requests/hour (one run needs about 15); set `GITHUB_TOKEN` to raise it.
 - On any error `index.html` is left unchanged. Review the diff, then commit the page and `assets/avatars/`.
 - Test: `python3 tools/test_update_repos.py`
+- A GitHub Actions workflow (`.github/workflows/update-repos.yml`) runs the update every day. You can also start it by hand from the Actions tab.
 
 ## Deploy
 Push to `main`. GitHub Pages publishes the repository root.
 
 ## Logos
-`assets/wi-logo-primary.png` and `assets/knaw-badge-stacked-light.png` (header, light background); `assets/wi-logo-white.png` and `assets/knaw-badge-dark.png` (footer, dark background).
-
+`assets/wi-logo-white.png` (header and footer, navy background) and `assets/knaw-badge-dark.webp` (footer, transparent, from the journal theme). `assets/wi-logo-primary.png` and `assets/knaw-badge-stacked-light.png` are the light-background versions, kept for reuse.
 
 
 ## Fonts
-Roboto (Apache License 2.0) is self-hosted in `assets/fonts/`; no external requests.
+Roboto 300/400/500/700 (SIL Open Font License 1.1, `assets/fonts/Roboto-OFL.txt`) is self-hosted in `assets/fonts/`; no external requests.
 
 ## Images
-`assets/img/`: hero colony and four banner strips, exported from the institute's design file as WebP (under 25 KB each).
-
-The cards are refreshed automatically every day by the GitHub Actions workflow `.github/workflows/update-repos.yml` (it can also be started by hand from the Actions tab).
+`assets/img/`: the hero colony image and four banner photos, exported from the institute's design file as WebP (under 25 KB each).
