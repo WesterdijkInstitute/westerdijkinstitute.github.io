@@ -1,4 +1,4 @@
-name: Update repository cards
+name: Update tool cards
 
 on:
   schedule:
@@ -22,7 +22,7 @@ jobs:
       - name: Test updater
         run: python3 tools/test_update_repos.py
 
-      - name: Regenerate cards
+      - name: Regenerate tool cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/update-repos.py
@@ -36,5 +36,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update repository cards"
+          git commit -m "Update tool cards"
           git push

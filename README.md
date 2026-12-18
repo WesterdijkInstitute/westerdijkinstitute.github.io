@@ -1,18 +1,20 @@
 # Westerdijk Fungal Biodiversity Institute: GitHub Pages site
 
-Static landing page for https://westerdijkinstitute.github.io/ listing the institute's open-source projects. Plain HTML and CSS, no build step, no JavaScript, no external requests.
+Static landing page for https://westerdijkinstitute.github.io/ with a curated catalogue of the institute's open-source tools. Plain HTML and CSS, no build step, no JavaScript, no external requests.
 
 ## Edit
-- Page copy and header/hero: `index.html`. The project cards between `<!-- repos:start -->` and `<!-- repos:end -->` are generated, do not edit by hand (see Update repository cards).
+- Page copy, header/hero: `index.html`. The tool cards between `<!-- tools:start -->` and `<!-- tools:end -->` are generated, do not edit by hand.
 - Colours and fonts: the `:root` block at the top of `assets/style.css`
-- Section titles, intros, banner images and which repo goes in which group: `GROUPS` in `tools/update-repos.py`
 
-## Update repository cards
-`python3 tools/update-repos.py` (standard library only) reads the organisation's public repositories from the GitHub API, skips the `*.github.io` repo, and rewrites the cards in `index.html`: contributors (top 5, bots skipped), stars, forks, language, licence, topics, last push. Avatars are saved to `assets/avatars/` so the page makes no external requests. Missing fields are left out.
-- Unauthenticated limit is 60 requests/hour (one run needs about 15); set `GITHUB_TOKEN` to raise it.
-- On any error `index.html` is left unchanged. Review the diff, then commit the page and `assets/avatars/`.
-- Test: `python3 tools/test_update_repos.py`
-- A GitHub Actions workflow (`.github/workflows/update-repos.yml`) runs the update every day. You can also start it by hand from the Actions tab.
+## Add or change a tool
+1. Edit `tools/tools.json`. It has two parts. `categories` (display order of the groups; each has `id`, `title` and a one-line `intro`) is the only place the groups are defined; the category links at the top of the Tools section are generated from it. `tools` is the list of tools. Each tool has `category` (a category `id`; a missing or unknown one lands in a final "Other tools" group), `name`, `year`, `description`, `note`, `developers` (list), `repos` (list of `owner/name`, or `{"repo", "label"}`), `webpage` (`label`, `url`), `documentation` (`text`, `links`) and `publications` (list of `citation` plus `doi` or `url`). Only `name`, `developers` and one of `repos` or `webpage` are required; empty fields are left out of the card. Inside a group the tools are sorted newest first (ties keep file order). A tool without `year` shows the year its first GitHub repo was created (the repo's `created_at`); with neither, it goes last in its group.
+2. Run `python3 tools/update-repos.py` (standard library only). It reads each repo from the GitHub API (about 2 requests per repo) and rewrites the cards: total commits, top 5 contributors (bots skipped), last update, licence, language, stars and forks when above zero. Avatars are saved to `assets/avatars/`, so the page makes no external requests.
+3. Review the diff and commit `tools/tools.json`, `index.html` and `assets/avatars/`.
+
+- Unauthenticated limit is 60 requests/hour; set `GITHUB_TOKEN` to raise it.
+- On any error (network, rate limit, missing repo) `index.html` is left unchanged.
+- Test: `python3 tools/test_update_repos.py` (no network; it also checks that the page has one card per tool in `tools.json`).
+- A GitHub Actions workflow (`.github/workflows/update-repos.yml`) refreshes the statistics every day and can be started by hand from the Actions tab. After you edit `tools.json`, run the script and commit, or start the workflow.
 
 ## Deploy
 Push to `main`. GitHub Pages publishes the repository root.
@@ -24,4 +26,7 @@ Push to `main`. GitHub Pages publishes the repository root.
 Roboto 300/400/500/700 (SIL Open Font License 1.1, `assets/fonts/Roboto-OFL.txt`) is self-hosted in `assets/fonts/`; no external requests.
 
 ## Images
-`assets/img/`: the hero colony image and four banner photos, exported from the institute's design file as WebP (under 25 KB each).
+`assets/img/`: the hero colony image (WebP, shown from 832px viewport width up).
+
+## Credits
+Icons are inline SVG in `tools/update-repos.py`: the GitHub mark is from [Simple Icons](https://simpleicons.org/) (CC0 1.0); the book, globe and file icons are from [Lucide](https://lucide.dev/) (ISC licence, Copyright (c) Lucide Contributors, with parts derived from Feather, MIT, Copyright (c) 2013-2022 Cole Bemis). GitHub is a trademark of GitHub, Inc.

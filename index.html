@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Westerdijk Fungal Biodiversity Institute: software and projects</title>
-  <meta name="description" content="Open-source software and projects from the Westerdijk Fungal Biodiversity Institute (KNAW), Utrecht.">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/favicon-180.png">
+  <title>Westerdijk Fungal Biodiversity Institute: software tools</title>
+  <meta name="description" content="Open-source software tools from the Westerdijk Fungal Biodiversity Institute (KNAW), Utrecht, with developers, documentation, publications and GitHub statistics.">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to projects</a>
+  <a class="skip-link" href="#main">Skip to tools</a>
   <header class="site-header">
     <div class="eco">
       <div class="container eco-inner">
@@ -24,14 +26,6 @@
         <img class="logo" src="assets/wi-logo-primary.png" width="490" height="221" alt="Westerdijk Fungal Biodiversity Institute">
         <img class="logo-knaw" src="assets/knaw-badge-stacked-light.png" width="68" height="88" alt="Royal Netherlands Academy of Arts and Sciences (KNAW)">
       </a>
-      <nav class="mainnav" aria-label="Main">
-        <ul>
-          <li><a href="#barcoding">DNA barcoding</a></li>
-          <li><a href="#genomics">Genomics</a></li>
-          <li><a href="#bgc">Gene clusters</a></li>
-          <li><a href="#tools">Tools</a></li>
-        </ul>
-      </nav>
       <a class="btn" href="https://github.com/WesterdijkInstitute">GitHub</a>
     </div>
   </header>
@@ -40,162 +34,180 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">Open-source software <br>for fungal biodiversity</h1>
-          <p class="hero-text">The Westerdijk Fungal Biodiversity Institute (WI) is a research institute of the Royal Netherlands Academy of Arts and Sciences (KNAW) in Utrecht. It holds one of the world's largest collections of living fungi and bacteria. Its researchers study fungal biodiversity and publish the software on this page as open source.</p>
+          <p class="hero-text">The Westerdijk Fungal Biodiversity Institute (WI) is a research institute of the Royal Netherlands Academy of Arts and Sciences (KNAW) in Utrecht. It holds one of the world's largest collections of living fungi and bacteria. Its researchers study fungal biodiversity and publish their software as open source. This page lists those tools with their developers, documentation, publications and GitHub activity.</p>
         </div>
         <img class="hero-img" src="assets/img/hero-colony.webp" width="458" height="249" alt="">
       </div>
     </section>
-    <!-- repos:start -->
-    <section class="group group--barcoding" id="barcoding" aria-labelledby="barcoding-title">
+    <section class="group" id="tools" aria-labelledby="tools-title">
       <div class="container">
-      <div class="group-head">
-        <div class="group-text">
-          <h2 id="barcoding-title">DNA barcoding</h2>
-          <p>Identification of fungi and environmental DNA with DNA barcodes.</p>
+        <div class="group-head intro">
+          <div class="group-text">
+            <h2 id="tools-title">Tools</h2>
+            <p>Software developed by researchers of the institute, grouped by topic and newest first within each group. Statistics come from GitHub and are refreshed every day.</p>
+          </div>
         </div>
-        <img class="group-img" src="assets/img/banner-conidia-plum.webp" width="378" height="120" alt="">
-      </div>
-        <ul class="cards">
+        <!-- tools:start -->
+          <nav class="catnav" aria-label="Tool categories">
+            <ul>
+              <li><a class="pill" href="#cat-barcoding"><span>DNA barcoding &amp; identification</span><span class="count">4</span></a></li>
+              <li><a class="pill" href="#cat-genomics"><span>Genomics &amp; assembly</span><span class="count">2</span></a></li>
+              <li><a class="pill" href="#cat-utilities"><span>Sequence clustering &amp; utilities</span><span class="count">2</span></a></li>
+            </ul>
+          </nav>
+        <section class="category" id="cat-barcoding" aria-labelledby="cat-barcoding-title">
+          <div class="cat-head">
+            <h3 id="cat-barcoding-title">DNA barcoding &amp; identification <span class="count">4 tools</span></h3>
+            <p>Identify fungi and environmental DNA from DNA barcodes.</p>
+          </div>
+          <ul class="cards">
           <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/dnabarcoder">dnabarcoder</a></h3>
-            <p>dnabarcoder: a tool for eDNA identification</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="333 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
-            <ul class="meta"><li class="commits">333 commits</li><li>1 star</li><li>Apache-2.0</li><li>Updated <time datetime="2024-01-29">29 Jan 2024</time></li></ul>
+          <div class="card-main">
+            <h4><a href="https://github.com/MycoAI/TaxoTagger">TaxoTagger</a> <span class="year">2025</span></h4>
+            <p>A Deep Learning and Semantic Search based classifier for DNA Barcode Identification</p>
+            <p class="note">Project: AID: Artificial Intelligence for DNA barcode identification, a Small-Scale Initiatives Machine Learning project, awarded by the Netherlands eScience Center</p>
+            <dl class="facts"><div><dt>Developers</dt><dd>Cunliang Geng, Sonja Georgievska, Duong Vu</dd></div></dl>
+          </div>
+          <div class="card-side">
+            <div class="pills"><a class="pill" href="https://github.com/MycoAI/TaxoTagger#readme"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Package README</span></a><a class="pill" href="https://github.com/MycoAI/taxotagger-webapp#readme"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Web app README</span></a></div>
+            <div class="card-label">GitHub</div>
+            <ul class="repo-rows">
+              <li class="repo-row"><a class="pill" href="https://github.com/MycoAI/TaxoTagger" title="Package"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>MycoAI/TaxoTagger</span></a><ul class="meta"><li class="commits">65 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>2 stars</li><li>1 fork</li><li>Apache-2.0</li><li>Updated <time datetime="2025-01-16">16 Jan 2025</time></li></ul></li>
+              <li class="repo-row"><a class="pill" href="https://github.com/MycoAI/taxotagger-webapp" title="Web app"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>MycoAI/taxotagger-webapp</span></a><ul class="meta"><li class="commits">17 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>1 star</li><li>2 forks</li><li>Apache-2.0</li><li>Updated <time datetime="2025-01-16">16 Jan 2025</time></li></ul></li>
+            </ul>
+            <ul class="people" aria-label="Top contributors"><li><a href="https://github.com/CunliangGeng" title="CunliangGeng: 82 commits"><img src="assets/avatars/CunliangGeng.png" width="24" height="24" alt=""><span>Cunliang (Liang) Geng</span></a></li></ul>
+          </div>
           </li>
           <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/fungiclassifiers">fungiclassifiers</a></h3>
-            <p>fungiclassifiers: a collection of fungal classifiers using DNA barcodes</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="97 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
-            <ul class="meta"><li class="commits">97 commits</li><li>Apache-2.0</li><li>Updated <time datetime="2021-12-03">3 Dec 2021</time></li></ul>
+          <div class="card-main">
+            <h4><a href="https://github.com/MycoAI/MycoAI">MycoAI</a> <span class="year">2024</span></h4>
+            <p>A software package, written in Python, for exploring various AI models including MycoAI-CNN and MycoAI-BERT for (fungal) eDNA identification.</p>
+            <dl class="facts"><div><dt>Developers</dt><dd>Luuk Romeijn, Andrius Bernatavicius, Duong Vu</dd></div><div><dt>Publications</dt><dd><ul class="pubs"><li><span>Romeijn, L., Bernatavicius, A., &amp; Vu, D. (2024). MycoAI: Fast and accurate taxonomic classification for fungal ITS sequences. Molecular Ecology Resources, 24, e14006.</span> <a class="pill" href="https://doi.org/10.1111/1755-0998.14006"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>DOI</span></a></li></ul></dd></div></dl>
+          </div>
+          <div class="card-side">
+            <div class="pills"><a class="pill" href="https://github.com/MycoAI/MycoAI#readme"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Documentation</span></a></div>
+            <div class="card-label">GitHub</div>
+            <ul class="repo-rows">
+              <li class="repo-row"><a class="pill" href="https://github.com/MycoAI/MycoAI"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>MycoAI/MycoAI</span></a><ul class="meta"><li class="commits">65 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>11 stars</li><li>4 forks</li><li>MIT</li><li>Updated <time datetime="2024-09-27">27 Sep 2024</time></li></ul></li>
+            </ul>
+            <ul class="people" aria-label="Top contributors"><li><a href="https://github.com/luukromeijn" title="luukromeijn: 59 commits"><img src="assets/avatars/luukromeijn.png" width="24" height="24" alt=""><span>Luuk Romeijn</span></a></li><li><a href="https://github.com/vuthuyduong" title="vuthuyduong: 6 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>Duong Vu</span></a></li></ul>
+          </div>
           </li>
-        </ul>
+          <li class="card">
+          <div class="card-main">
+            <h4><a href="https://github.com/vuthuyduong/dnabarcoder">Dnabarcoder</a> <span class="year">2022</span></h4>
+            <p>A software package for computing similarity cut-offs for different (fungal) clades and for classifying eDNA sequences</p>
+            <dl class="facts"><div><dt>Developers</dt><dd>Duong Vu</dd></div><div><dt>Publications</dt><dd><ul class="pubs"><li><span>Vu, D., Nilsson, R. H., &amp; Verkley, G. J. M. (2022). Dnabarcoder: An open-source software package for analysing and predicting DNA sequence similarity cutoffs for fungal sequence identification. Molecular Ecology Resources, 22, 2793–2809.</span> <a class="pill" href="https://doi.org/10.1111/1755-0998.13651"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>DOI</span></a></li></ul></dd></div></dl>
+          </div>
+          <div class="card-side">
+            <div class="pills"><a class="pill" href="http://dnabarcoder.org/"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>dnabarcoder.org</span></a><a class="pill" href="https://github.com/vuthuyduong/dnabarcoder#readme"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Documentation</span></a></div>
+            <div class="card-label">GitHub</div>
+            <ul class="repo-rows">
+              <li class="repo-row"><a class="pill" href="https://github.com/vuthuyduong/dnabarcoder"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>vuthuyduong/dnabarcoder</span></a><ul class="meta"><li class="commits">503 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>20 stars</li><li>6 forks</li><li>Apache-2.0</li><li>Updated <time datetime="2026-08-31">31 Aug 2026</time></li></ul></li>
+            </ul>
+            <ul class="people" aria-label="Top contributors"><li><a href="https://github.com/vuthuyduong" title="vuthuyduong: 503 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>Duong Vu</span></a></li></ul>
+          </div>
+          </li>
+          <li class="card">
+          <div class="card-main">
+            <h4><a href="https://github.com/vuthuyduong/fungiclassifiers">Deep learning based fungal classifiers</a> <span class="year">2020</span></h4>
+            <p>A framework for applying the deep learning models including Convolutional Neural Networks (CNN) and Deep Belief Networks (DBN) for fungal classification, and comparing the outputs with traditional methods such as BLAST and RDP</p>
+            <dl class="facts"><div><dt>Developers</dt><dd>Duong Vu</dd></div><div><dt>Publications</dt><dd><ul class="pubs"><li><span>Vu, D., Groenewald, M. &amp; Verkley, G. Convolutional neural networks improve fungal classification. Sci Rep 10, 12628 (2020).</span> <a class="pill" href="https://doi.org/10.1038/s41598-020-69245-y"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>DOI</span></a></li></ul></dd></div></dl>
+          </div>
+          <div class="card-side">
+            <div class="pills"><a class="pill" href="https://github.com/vuthuyduong/fungiclassifiers#readme"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Documentation</span></a></div>
+            <div class="card-label">GitHub</div>
+            <ul class="repo-rows">
+              <li class="repo-row"><a class="pill" href="https://github.com/vuthuyduong/fungiclassifiers"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>vuthuyduong/fungiclassifiers</span></a><ul class="meta"><li class="commits">112 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>1 star</li><li>5 forks</li><li>Apache-2.0</li><li>Updated <time datetime="2024-02-10">10 Feb 2024</time></li></ul></li>
+            </ul>
+            <ul class="people" aria-label="Top contributors"><li><a href="https://github.com/vuthuyduong" title="vuthuyduong: 112 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>Duong Vu</span></a></li></ul>
+          </div>
+          </li>
+          </ul>
+        </section>
+        <section class="category" id="cat-genomics" aria-labelledby="cat-genomics-title">
+          <div class="cat-head">
+            <h3 id="cat-genomics-title">Genomics &amp; assembly <span class="count">2 tools</span></h3>
+            <p>Variant calling and region assembly from genome sequencing data.</p>
+          </div>
+          <ul class="cards">
+          <li class="card">
+          <div class="card-main">
+            <h4><a href="https://github.com/vuthuyduong/SNPanalysis">WI SNP variant calling</a> <span class="year">2021</span></h4>
+            <p>A pipeline for SNP variant calling, using whole genome sequencing</p>
+            <p class="note">This pipeline was listed in the following community paper comparing the 14 pipelines developed by different labs around the world for SNP variant calling analysis.</p>
+            <dl class="facts"><div><dt>Developers</dt><dd>Duong Vu</dd></div><div><dt>Publications</dt><dd><ul class="pubs"><li><span>Xiao Li et al. (2023). Comparing genomic variant identification protocols for fungi. Microbial Genomics.</span> <a class="pill" href="https://doi.org/10.1099/mgen.0.000979"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>DOI</span></a></li></ul></dd></div></dl>
+          </div>
+          <div class="card-side">
+            <div class="pills"><a class="pill" href="https://github.com/vuthuyduong/SNPanalysis#readme"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Documentation</span></a></div>
+            <div class="card-label">GitHub</div>
+            <ul class="repo-rows">
+              <li class="repo-row"><a class="pill" href="https://github.com/vuthuyduong/SNPanalysis"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>vuthuyduong/SNPanalysis</span></a><ul class="meta"><li class="commits">43 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>1 star</li><li>2 forks</li><li>Apache-2.0</li><li>Updated <time datetime="2025-07-21">21 Jul 2025</time></li></ul></li>
+            </ul>
+            <ul class="people" aria-label="Top contributors"><li><a href="https://github.com/vuthuyduong" title="vuthuyduong: 43 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>Duong Vu</span></a></li></ul>
+          </div>
+          </li>
+          <li class="card">
+          <div class="card-main">
+            <h4><a href="https://github.com/b-brankovics/grabb">GRAbB</a> <span class="year">2015</span></h4>
+            <p>GRAbB (Genome Region Assembly by Baiting) is a program designed to assemble selected regions of the genome or transcriptome using reference sequences and NGS data.</p>
+            <p class="note">See the GitHub page.</p>
+            <dl class="facts"><div><dt>Developers</dt><dd>Balazs Brankovics</dd></div><div><dt>Publications</dt><dd><ul class="pubs"><li><span>Brankovics B, Zhang H, van Diepeningen AD, van der Lee TAJ, Waalwijk C, et al. (2016) GRAbB: Selective Assembly of Genomic Regions, a New Niche for Genomic Research. PLoS Comput Biol 12(6): e1004753.</span> <a class="pill" href="https://doi.org/10.1371/journal.pcbi.1004753"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>DOI</span></a></li></ul></dd></div></dl>
+          </div>
+          <div class="card-side">
+            <div class="pills"><a class="pill" href="https://github.com/b-brankovics/grabb"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Documentation</span></a></div>
+            <div class="card-label">GitHub</div>
+            <ul class="repo-rows">
+              <li class="repo-row"><a class="pill" href="https://github.com/b-brankovics/grabb"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>b-brankovics/grabb</span></a><ul class="meta"><li class="commits">173 commits</li><li><span class="dot" style="background:#555555"></span>C</li><li>15 stars</li><li>7 forks</li><li>MIT</li><li>Updated <time datetime="2020-11-06">6 Nov 2020</time></li></ul></li>
+            </ul>
+            <ul class="people" aria-label="Top contributors"><li><a href="https://github.com/b-brankovics" title="b-brankovics: 173 commits"><img src="assets/avatars/b-brankovics.jpg" width="24" height="24" alt=""><span>Balázs Brankovics</span></a></li></ul>
+          </div>
+          </li>
+          </ul>
+        </section>
+        <section class="category" id="cat-utilities" aria-labelledby="cat-utilities-title">
+          <div class="cat-head">
+            <h3 id="cat-utilities-title">Sequence clustering &amp; utilities <span class="count">2 tools</span></h3>
+            <p>Clustering of large DNA sequence sets and helpers for FASTA files.</p>
+          </div>
+          <ul class="cards">
+          <li class="card">
+          <div class="card-main">
+            <h4><a href="https://github.com/vuthuyduong/fMLC">Fast Multi-Level Clustering (fMLC)</a> <span class="year">2018</span></h4>
+            <p>fMLC is the official implementation of the MultiLevel Clustering (MLC) algorithm described in Vu D. et al. (2014), used to cluster massive DNA sequences. It is written in C++ and supports multi-threaded parallelism. fMLC is also integrated with an interactive web-based tool called DIVE to visualize the resulting DNA sequences based embeddings in 2D or 3D. The work is financially supported by the Westerdijk Fungal Biodiversity Institute and the Netherlands eScience Center.</p>
+            <p class="note">Project: AID: Artificial Intelligence for DNA barcode identification, a Small-Scale Initiatives Machine Learning project, awarded by the Netherlands eScience Center</p>
+            <dl class="facts"><div><dt>Developers</dt><dd>Szaniszlo Szoke, Sonja Georgievska, Duong Vu</dd></div><div><dt>Publications</dt><dd><ul class="pubs"><li><span>D Vu, S Georgievska, S Szoke, A Kuzniar, V Robert, fMLC: fast multi-level clustering and visualization of large molecular datasets. Bioinformatics, Volume 34, Issue 9, May 2018, Pages 1577–1579.</span> <a class="pill" href="https://doi.org/10.1093/bioinformatics/btx810"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>DOI</span></a></li><li><span>Original algorithm: Vu D. et al. (2014).</span> <a class="pill" href="https://www.nature.com/articles/srep06837"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Article</span></a></li></ul></dd></div></dl>
+          </div>
+          <div class="card-side">
+            <div class="pills"><a class="pill" href="https://github.com/vuthuyduong/fMLC#readme"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Documentation</span></a></div>
+            <div class="card-label">GitHub</div>
+            <ul class="repo-rows">
+              <li class="repo-row"><a class="pill" href="https://github.com/vuthuyduong/fMLC"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>vuthuyduong/fMLC</span></a><ul class="meta"><li class="commits">163 commits</li><li><span class="dot" style="background:#f34b7d"></span>C++</li><li>1 fork</li><li>GPL-3.0</li><li>Updated <time datetime="2022-06-15">15 Jun 2022</time></li></ul></li>
+            </ul>
+            <ul class="people" aria-label="Top contributors"><li><a href="https://github.com/vuthuyduong" title="vuthuyduong: 151 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>Duong Vu</span></a></li><li><a href="https://github.com/sonjageorgievska" title="sonjageorgievska: 12 commits"><img src="assets/avatars/sonjageorgievska.jpg" width="24" height="24" alt=""><span>Sonja Georgievska</span></a></li></ul>
+          </div>
+          </li>
+          <li class="card">
+          <div class="card-main">
+            <h4><a href="https://github.com/b-brankovics/fasta_tools">fasta_tools</a> <span class="year">2016</span></h4>
+            <p>This package contains Perl programs/scripts that perform frequently needed operations on FASTA format files. Such as adjusting the line length to a uniform length, reverse complementing sequences, identifying entries with identical sequences, etc.</p>
+            <p class="note">Can be installed with conda. All scripts have a <code>--help</code> option. The GitHub README has documentation.</p>
+            <dl class="facts"><div><dt>Developers</dt><dd>Balazs Brankovics</dd></div></dl>
+          </div>
+          <div class="card-side">
+            <div class="pills"><a class="pill" href="https://anaconda.org/channels/b-brankovics/packages/fasta_tools/overview"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>conda package</span></a><a class="pill" href="https://github.com/b-brankovics/fasta_tools#readme"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Documentation</span></a></div>
+            <div class="card-label">GitHub</div>
+            <ul class="repo-rows">
+              <li class="repo-row"><a class="pill" href="https://github.com/b-brankovics/fasta_tools"><svg class="icon icon--fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>b-brankovics/fasta_tools</span></a><ul class="meta"><li class="commits">49 commits</li><li><span class="dot" style="background:#0298c3"></span>Perl</li><li>16 stars</li><li>4 forks</li><li>MIT</li><li>Updated <time datetime="2025-04-25">25 Apr 2025</time></li></ul></li>
+            </ul>
+            <ul class="people" aria-label="Top contributors"><li><a href="https://github.com/b-brankovics" title="b-brankovics: 49 commits"><img src="assets/avatars/b-brankovics.jpg" width="24" height="24" alt=""><span>Balázs Brankovics</span></a></li></ul>
+          </div>
+          </li>
+          </ul>
+        </section>
+        <!-- tools:end -->
       </div>
     </section>
-    <section class="group group--genomics" id="genomics" aria-labelledby="genomics-title">
-      <div class="container">
-      <div class="group-head">
-        <div class="group-text">
-          <h2 id="genomics-title">Genomics &amp; phylogenomics</h2>
-          <p>Pipelines and tools for phylogenomics, variant calling and genome analysis.</p>
-        </div>
-        <img class="group-img" src="assets/img/banner-hyphae-blue.webp" width="378" height="120" alt="">
-      </div>
-        <ul class="cards">
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/SNPanalysis">SNPanalysis</a></h3>
-            <p>This pipeline is to generate a VCF file for a set of genomes, compared with a reference genome, developed by Duong Vu.</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/vuthuyduong" title="20 commits"><img src="assets/avatars/vuthuyduong.jpg" width="24" height="24" alt=""><span>vuthuyduong</span></a></li></ul>
-            <ul class="meta"><li class="commits">20 commits</li><li>1 star</li><li>Apache-2.0</li><li>Updated <time datetime="2023-08-15">15 Aug 2023</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/BUSCO-fungal-phylogenomics">BUSCO-fungal-phylogenomics</a></h3>
-            <p>Scripts to make a phylogenomic analysis using BUSCO</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="37 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li class="commits">37 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>2 stars</li><li>Updated <time datetime="2024-10-06">6 Oct 2024</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/ArboPhyl">ArboPhyl</a></h3>
-            <p>BUSCO based phylogenetics pipeline</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/TimVerschuren" title="21 commits"><img src="assets/avatars/TimVerschuren.png" width="24" height="24" alt=""><span>TimVerschuren</span></a></li></ul>
-            <ul class="meta"><li class="commits">21 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>6 stars</li><li>MIT</li><li>Updated <time datetime="2024-03-22">22 Mar 2024</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/HighGene">HighGene</a></h3>
-            <p>Highlight gene content variations</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/TimVerschuren" title="10 commits"><img src="assets/avatars/TimVerschuren.png" width="24" height="24" alt=""><span>TimVerschuren</span></a></li></ul>
-            <ul class="meta"><li class="commits">10 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>GPL-3.0</li><li>Updated <time datetime="2024-09-19">19 Sep 2024</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/TeloVision">TeloVision</a></h3>
-            <p>Determine presence of telomeres and visualise genome assembly scaffolds.</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/TimVerschuren" title="22 commits"><img src="assets/avatars/TimVerschuren.png" width="24" height="24" alt=""><span>TimVerschuren</span></a></li></ul>
-            <ul class="meta"><li class="commits">22 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>2 stars</li><li>GPL-3.0</li><li>Updated <time datetime="2024-04-19">19 Apr 2024</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/dAImos">dAImos</a></h3>
-            <p>A deep learning approach for the identification of microsatellites in genome assemblies</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/TimVerschuren" title="3 commits"><img src="assets/avatars/TimVerschuren.png" width="24" height="24" alt=""><span>TimVerschuren</span></a></li></ul>
-            <ul class="meta"><li class="commits">3 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>GPL-3.0</li><li>Updated <time datetime="2024-07-10">10 Jul 2024</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/MycoCosm_genome_downloader">MycoCosm_genome_downloader</a></h3>
-            <p>Tool to download fungal genomes (fasta + gff) files from JGI&#x27;s MycoCosm</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="16 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li class="commits">16 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>7 stars</li><li>2 forks</li><li>AGPL-3.0</li><li>Updated <time datetime="2025-08-21">21 Aug 2025</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/MycoCosm-Loci-Extractor">MycoCosm-Loci-Extractor</a></h3>
-            <p>Uses protein labels to extract a loci from MycoCosm genome projects</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="3 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li class="commits">3 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>MIT</li><li>Updated <time datetime="2026-03-19">19 Mar 2026</time></li></ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <section class="group group--bgc" id="bgc" aria-labelledby="bgc-title">
-      <div class="container">
-      <div class="group-head">
-        <div class="group-text">
-          <h2 id="bgc-title">Biosynthetic gene clusters</h2>
-          <p>Mining and handling biosynthetic gene clusters in fungal genomes.</p>
-        </div>
-        <img class="group-img" src="assets/img/banner-yeast-sage.webp" width="378" height="120" alt="">
-      </div>
-        <ul class="cards">
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/FNP_aux_scripts">FNP_aux_scripts</a></h3>
-            <p>Small scripts to help with fungal biosynthetic gene cluster mining</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="11 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li class="commits">11 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>6 stars</li><li>3 forks</li><li>MIT</li><li>Updated <time datetime="2022-11-30">30 Nov 2022</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/BGClib">BGClib</a></h3>
-            <p>BGC Toolkit and BGClib: tools for handling protein domains from GenBank files, mainly for biosynthetic gene cluster analysis</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/jorgecnavarrom" title="65 commits"><img src="assets/avatars/jorgecnavarrom.jpg" width="24" height="24" alt=""><span>jorgecnavarrom</span></a></li></ul>
-            <ul class="meta"><li class="commits">65 commits</li><li><span class="dot" style="background:#3572a5"></span>Python</li><li>AGPL-3.0</li><li>Updated <time datetime="2022-05-30">30 May 2022</time></li></ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <section class="group group--tools" id="tools" aria-labelledby="tools-title">
-      <div class="container">
-      <div class="group-head">
-        <div class="group-text">
-          <h2 id="tools-title">Tools &amp; documentation</h2>
-          <p>Small helpers and internal documentation.</p>
-        </div>
-        <img class="group-img" src="assets/img/banner-dna-helix-navy.webp" width="320" height="176" alt="">
-      </div>
-        <ul class="cards">
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/iTOL_Label_Generator">iTOL_Label_Generator</a></h3>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/ManuelLeeuwerik" title="1 commit"><img src="assets/avatars/ManuelLeeuwerik.png" width="24" height="24" alt=""><span>ManuelLeeuwerik</span></a></li></ul>
-            <ul class="meta"><li class="commits">1 commit</li><li><span class="dot" style="background:#198ce7"></span>R</li><li>2 stars</li><li>Updated <time datetime="2026-06-08">8 Jun 2026</time></li></ul>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/WesterdijkInstitute/wi-knaw-docs">wi-knaw-docs</a></h3>
-            <p>Internal documentation for bioinformatics at the Westerdijk Institute</p>
-            <h4 class="card-label">Contributors</h4>
-            <ul class="people"><li><a href="https://github.com/b-brankovics" title="14 commits"><img src="assets/avatars/b-brankovics.jpg" width="24" height="24" alt=""><span>b-brankovics</span></a></li></ul>
-            <ul class="meta"><li class="commits">14 commits</li><li>1 star</li><li>Updated <time datetime="2026-12-08">8 Dec 2026</time></li></ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <!-- repos:end -->
   </main>
   <footer class="site-footer">
     <div class="container">

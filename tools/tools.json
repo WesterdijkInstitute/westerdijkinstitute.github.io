@@ -1,0 +1,166 @@
+{
+  "categories": [
+    {"id": "barcoding", "title": "DNA barcoding & identification", "intro": "Identify fungi and environmental DNA from DNA barcodes."},
+    {"id": "genomics", "title": "Genomics & assembly", "intro": "Variant calling and region assembly from genome sequencing data."},
+    {"id": "utilities", "title": "Sequence clustering & utilities", "intro": "Clustering of large DNA sequence sets and helpers for FASTA files."}
+  ],
+  "tools": [
+    {
+      "name": "TaxoTagger",
+      "category": "barcoding",
+      "year": 2025,
+      "description": "A Deep Learning and Semantic Search based classifier for DNA Barcode Identification",
+      "note": "Project: AID: Artificial Intelligence for DNA barcode identification, a Small-Scale Initiatives Machine Learning project, awarded by the Netherlands eScience Center",
+      "developers": ["Cunliang Geng", "Sonja Georgievska", "Duong Vu"],
+      "repos": [
+        {"repo": "MycoAI/TaxoTagger", "label": "Package"},
+        {"repo": "MycoAI/taxotagger-webapp", "label": "Web app"}
+      ],
+      "documentation": {
+        "text": "",
+        "links": [
+          {"label": "Package README", "url": "https://github.com/MycoAI/TaxoTagger#readme"},
+          {"label": "Web app README", "url": "https://github.com/MycoAI/taxotagger-webapp#readme"}
+        ]
+      }
+    },
+    {
+      "name": "MycoAI",
+      "category": "barcoding",
+      "year": 2024,
+      "description": "A software package, written in Python, for exploring various AI models including MycoAI-CNN and MycoAI-BERT for (fungal) eDNA identification.",
+      "developers": ["Luuk Romeijn", "Andrius Bernatavicius", "Duong Vu"],
+      "repos": ["MycoAI/MycoAI"],
+      "documentation": {
+        "text": "",
+        "links": [
+          {"label": "Documentation", "url": "https://github.com/MycoAI/MycoAI#readme"}
+        ]
+      },
+      "publications": [
+        {
+          "citation": "Romeijn, L., Bernatavicius, A., & Vu, D. (2024). MycoAI: Fast and accurate taxonomic classification for fungal ITS sequences. Molecular Ecology Resources, 24, e14006.",
+          "doi": "10.1111/1755-0998.14006"
+        }
+      ]
+    },
+    {
+      "name": "Dnabarcoder",
+      "category": "barcoding",
+      "year": 2022,
+      "description": "A software package for computing similarity cut-offs for different (fungal) clades and for classifying eDNA sequences",
+      "developers": ["Duong Vu"],
+      "repos": ["vuthuyduong/dnabarcoder"],
+      "webpage": {"label": "dnabarcoder.org", "url": "http://dnabarcoder.org/"},
+      "documentation": {
+        "text": "",
+        "links": [
+          {"label": "Documentation", "url": "https://github.com/vuthuyduong/dnabarcoder#readme"}
+        ]
+      },
+      "publications": [
+        {
+          "citation": "Vu, D., Nilsson, R. H., & Verkley, G. J. M. (2022). Dnabarcoder: An open-source software package for analysing and predicting DNA sequence similarity cutoffs for fungal sequence identification. Molecular Ecology Resources, 22, 2793–2809.",
+          "doi": "10.1111/1755-0998.13651"
+        }
+      ]
+    },
+    {
+      "name": "WI SNP variant calling",
+      "category": "genomics",
+      "year": 2021,
+      "description": "A pipeline for SNP variant calling, using whole genome sequencing",
+      "note": "This pipeline was listed in the following community paper comparing the 14 pipelines developed by different labs around the world for SNP variant calling analysis.",
+      "developers": ["Duong Vu"],
+      "repos": ["vuthuyduong/SNPanalysis"],
+      "documentation": {
+        "text": "",
+        "links": [
+          {"label": "Documentation", "url": "https://github.com/vuthuyduong/SNPanalysis#readme"}
+        ]
+      },
+      "publications": [
+        {
+          "citation": "Xiao Li et al. (2023). Comparing genomic variant identification protocols for fungi. Microbial Genomics.",
+          "doi": "10.1099/mgen.0.000979"
+        }
+      ]
+    },
+    {
+      "name": "Deep learning based fungal classifiers",
+      "category": "barcoding",
+      "year": 2020,
+      "description": "A framework for applying the deep learning models including Convolutional Neural Networks (CNN) and Deep Belief Networks (DBN) for fungal classification, and comparing the outputs with traditional methods such as BLAST and RDP",
+      "developers": ["Duong Vu"],
+      "repos": ["vuthuyduong/fungiclassifiers"],
+      "documentation": {
+        "text": "",
+        "links": [
+          {"label": "Documentation", "url": "https://github.com/vuthuyduong/fungiclassifiers#readme"}
+        ]
+      },
+      "publications": [
+        {
+          "citation": "Vu, D., Groenewald, M. & Verkley, G. Convolutional neural networks improve fungal classification. Sci Rep 10, 12628 (2020).",
+          "doi": "10.1038/s41598-020-69245-y"
+        }
+      ]
+    },
+    {
+      "name": "Fast Multi-Level Clustering (fMLC)",
+      "category": "utilities",
+      "year": 2018,
+      "description": "fMLC is the official implementation of the MultiLevel Clustering (MLC) algorithm described in Vu D. et al. (2014), used to cluster massive DNA sequences. It is written in C++ and supports multi-threaded parallelism. fMLC is also integrated with an interactive web-based tool called DIVE to visualize the resulting DNA sequences based embeddings in 2D or 3D. The work is financially supported by the Westerdijk Fungal Biodiversity Institute and the Netherlands eScience Center.",
+      "note": "Project: AID: Artificial Intelligence for DNA barcode identification, a Small-Scale Initiatives Machine Learning project, awarded by the Netherlands eScience Center",
+      "developers": ["Szaniszlo Szoke", "Sonja Georgievska", "Duong Vu"],
+      "repos": ["vuthuyduong/fMLC"],
+      "documentation": {
+        "text": "",
+        "links": [
+          {"label": "Documentation", "url": "https://github.com/vuthuyduong/fMLC#readme"}
+        ]
+      },
+      "publications": [
+        {
+          "citation": "D Vu, S Georgievska, S Szoke, A Kuzniar, V Robert, fMLC: fast multi-level clustering and visualization of large molecular datasets. Bioinformatics, Volume 34, Issue 9, May 2018, Pages 1577–1579.",
+          "doi": "10.1093/bioinformatics/btx810"
+        },
+        {
+          "citation": "Original algorithm: Vu D. et al. (2014).",
+          "url": "https://www.nature.com/articles/srep06837"
+        }
+      ]
+    },
+    {
+      "name": "fasta_tools",
+      "category": "utilities",
+      "description": "This package contains Perl programs/scripts that perform frequently needed operations on FASTA format files. Such as adjusting the line length to a uniform length, reverse complementing sequences, identifying entries with identical sequences, etc.",
+      "developers": ["Balazs Brankovics"],
+      "repos": ["b-brankovics/fasta_tools"],
+      "documentation": {
+        "text": "Can be installed with conda. All scripts have a --help option. The GitHub README has documentation.",
+        "links": [
+          {"label": "conda package", "url": "https://anaconda.org/channels/b-brankovics/packages/fasta_tools/overview"},
+          {"label": "Documentation", "url": "https://github.com/b-brankovics/fasta_tools#readme"}
+        ]
+      }
+    },
+    {
+      "name": "GRAbB",
+      "category": "genomics",
+      "description": "GRAbB (Genome Region Assembly by Baiting) is a program designed to assemble selected regions of the genome or transcriptome using reference sequences and NGS data.",
+      "developers": ["Balazs Brankovics"],
+      "repos": ["b-brankovics/grabb"],
+      "documentation": {
+        "text": "See the GitHub page.",
+        "links": [{"label": "Documentation", "url": "https://github.com/b-brankovics/grabb"}]
+      },
+      "publications": [
+        {
+          "citation": "Brankovics B, Zhang H, van Diepeningen AD, van der Lee TAJ, Waalwijk C, et al. (2016) GRAbB: Selective Assembly of Genomic Regions, a New Niche for Genomic Research. PLoS Comput Biol 12(6): e1004753.",
+          "doi": "10.1371/journal.pcbi.1004753"
+        }
+      ]
+    }
+  ]
+}
