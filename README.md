@@ -18,8 +18,7 @@ Static landing page for https://westerdijkinstitute.github.io/ listing the insti
 Push to `main`. GitHub Pages publishes the repository root.
 
 ## Logos
-`assets/wi-logo-white.png` (header and footer, navy background) and `assets/knaw-badge-dark.webp` (footer, transparent, from the journal theme). `assets/wi-logo-primary.png` and `assets/knaw-badge-stacked-light.png` are the light-background versions, kept for reuse.
-
+`assets/wi-logo-primary.png` and `assets/knaw-badge-stacked-light.png` (header, white background); `assets/wi-logo-white.png` and `assets/knaw-badge-dark.webp` (footer, black background).
 
 ## Fonts
 Roboto 300/400/500/700 (SIL Open Font License 1.1, `assets/fonts/Roboto-OFL.txt`) is self-hosted in `assets/fonts/`; no external requests.
